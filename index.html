@@ -1,0 +1,1988 @@
+<!--Full fun. window with drag-->
+<html>
+ <title>Windows 11 Mockup</title>
+ <meta charset='UTF-8' />
+ <meta content='width=device-width, initial-scale=1' name='viewport' />
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+ <link rel="stylesheet" href="#">
+ <style>
+  html {
+   box-sizing: border-box
+  }
+
+  *,
+  *:before,
+  *:after {
+   box-sizing: inherit;
+  }
+
+  body {
+   margin: 0;
+   padding: 0;
+   overflow: hidden;
+   font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .desktop {
+   height: 100vh;
+   margin: 0px;
+   background-image: url('https://me-niyas-ali.github.io/getfile/windows-theme.jpg');
+   background-color: black;
+   background-position: center center;
+   background-repeat: no-repeat no-repeat;
+   background-size: cover;
+  }
+
+  .desktop-icons {
+   width: 92px;
+   float: left;
+   margin: 5px;
+  }
+
+  .desktop-icons a {
+   display: block;
+   text-align: center;
+   padding: 10px;
+   color: white;
+   font-size: 13px;
+   border-radius: 3px;
+   border: 1px solid rgba(255, 255, 255, 0);
+   text-decoration: none;
+   transition: all 0.1s ease;
+   cursor: default !important;
+  }
+
+  .desktop-icons img {
+   margin: 5px;
+   width: 40px;
+   height: 40px;
+  }
+
+  .desktop-icons p {
+   padding: 0px;
+   margin: 0px;
+   text-align: center;
+  }
+
+  .desktop-icons a:hover {
+   background: rgba(255, 255, 255, 0.15);
+   border-radius: 4px;
+   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+   backdrop-filter: blur(1.8px);
+   -webkit-backdrop-filter: blur(1.6px);
+   border: 1px solid rgba(255, 255, 255, 0.28);
+  }
+
+  .bottom-bar {
+   position: fixed;
+   bottom: 0;
+   width: 100%;
+   display: flex;
+   z-index: 999999;
+   background-color: #333;
+  }
+
+  .bar-section {
+   flex: 1;
+   text-align: left;
+   /* Align text to the left */
+   padding: 0px;
+   white-space: nowrap;
+   /* Prevent content from wrapping */
+   position: relative;
+   /* Position relative for absolute positioning of vertical lines */
+   display: flex;
+   align-items: center;
+   /* Align content vertically in the middle */
+  }
+
+  .bar-section:not(:first-child, :last-child)::after {
+   content: '';
+   position: absolute;
+   height: 90%;
+   width: 1px;
+   background-color: white;
+   /* Change the color of the vertical line as needed */
+   right: 0;
+   top: 5%;
+  }
+
+  .bar-section img {
+   width: 48px !important;
+   /* Set the size of the icon to 30x30 */
+   height: 48px !important;
+   padding: 10px;
+   margin-right: 1px;
+   border: 1px solid rgba(255, 255, 255, 0);
+  }
+
+  .bar-section img:hover {
+   background: rgba(255, 255, 255, 0.15);
+   border-radius: 2px;
+   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+   backdrop-filter: blur(1.8px);
+   -webkit-backdrop-filter: blur(1.6px);
+   border: 1px solid rgba(255, 255, 255, 0.28);
+  }
+
+  .bar-section p {
+   font-size: 12px;
+   /* Set the text size to 12px */
+   margin: 0;
+   /* Remove default margin */
+   color: white;
+   /* Set text color to white */
+  }
+
+  .bar-section hr {
+   border: none;
+   border-top: 1px solid grey;
+   /* Change the border color as needed */
+   margin: 2px 5px;
+   /* Add some margin above and below the hr */
+   width: 80%;
+   /* Make the hr span the full width of the container */
+  }
+
+  .bar-section-text {
+   flex: 1;
+   text-align: center;
+   /* Align text to the left */
+  }
+
+  /* Set max-width for specific sections */
+  #sec-1 {
+   max-width: 49px;
+  }
+
+  #sec-2 {
+   max-width: 200px;
+   background-color: white;
+   box-shadow: 0px 1px 0px 0px black inset;
+  }
+
+  #sec-2 img:hover {
+   background: rgba(255, 255, 255, 0);
+   border-radius: 0px;
+   box-shadow: 0 4px 30px rgba(0, 0, 0, 0);
+   backdrop-filter: blur(0px);
+   -webkit-backdrop-filter: blur(0px);
+   border: 1px solid rgba(255, 255, 255, 0);
+  }
+
+  #sec-2 p {
+   color: black;
+   font-size: 14px;
+   margin: 0;
+  }
+
+  #sec-4 {
+   max-width: 80px;
+   border: 1px solid rgba(255, 255, 255, 0);
+  }
+
+  #sec-4:hover {
+   background: rgba(255, 255, 255, 0.15);
+   border-radius: 2px;
+   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+   backdrop-filter: blur(1.8px);
+   -webkit-backdrop-filter: blur(1.6px);
+   border: 1px solid rgba(255, 255, 255, 0.28);
+  }
+
+  #sec-5 {
+   max-width: 10px;
+   border: 1px solid rgba(255, 255, 255, 0);
+  }
+
+  #sec-5:hover {
+   background: rgba(255, 255, 255, 0.15);
+   border-radius: 2px;
+   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+   backdrop-filter: blur(1.8px);
+   -webkit-backdrop-filter: blur(1.6px);
+   border: 1px solid rgba(255, 255, 255, 0.28);
+  }
+
+  .ht:hover .tooltip {
+   opacity: 1;
+  }
+
+  .ht {
+   position: relative;
+  }
+
+  .tooltip {
+   opacity: 0;
+   transition: opacity 0s;
+   transition-delay: 0.7s;
+   width: 75px;
+   background-color: white;
+   color: black;
+   text-align: center;
+   font-size: 13px;
+   padding: 3px 0;
+   border-radius: 2px;
+   z-index: 999999;
+   position: absolute;
+   top: -45%;
+   margin-left: 0px;
+   transform: translatey(-45%);
+  }
+
+  @media (max-width:600px) {
+  
+   .desktop-icons {
+    width: 70px;
+    }
+    
+   .desktop-icons img {
+    margin: 2px;
+    width: 37px;
+    height: 37px;
+   }
+    
+   .bar-section:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    height: 90%;
+    width: 1px;
+    background-color: white;
+    right: 0;
+    top: 5%;
+   }
+
+   .bar-section img {
+    width: 40px !important;
+    /* Set the size of the icon to 30x30 */
+    height: 40px !important;
+    padding: 8px;
+   }
+
+   .bar-section p {
+    font-size: 10px;
+   }
+
+   .bar-section-text {
+    flex: 1;
+    text-align: center;
+   }
+
+   #sec-1 {
+    max-width: 43px;
+   }
+
+   #sec-2 {
+    display: none;
+   }
+
+   #sec-4 {
+    max-width: 80px;
+    border: 1px solid rgba(255, 255, 255, 0);
+   }
+
+   #sec-5 {
+    display: none;
+   }
+
+   .tooltip {
+    width: 60px;
+    font-size: 10px;
+    top: -35%;
+    margin-left: 5px;
+   }
+   
+   .window {
+    position: absolute;
+    display: none;
+    top: 0%;
+    left: 0%;
+    width: 100%;
+    height: 90vh;
+   
+  }
+ </style>
+  <style>
+   /* Hide scrollbar for Chrome, Safari and Opera */
+   .window::-webkit-scrollbar {
+    display: none;
+   }
+
+   /* Hide scrollbar for IE, Edge and Firefox */
+   .window {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+   }
+
+   .window {
+    position: absolute;
+    display: none;
+    top: 10%;
+    left: 20%;
+    width: 70%;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.15);
+    transition: 0.1s;
+    margin: auto;
+    height: 500px;
+    overflow: auto;
+    background-color: white;
+   }
+
+   .window:hover {
+    box-shadow: 0 6px 10px 0 rgba(0, 0, 0, 0.2);
+   }
+
+   .title-bar {
+    overflow: hidden;
+    background-color: #59acff;
+    position: sticky;
+    position: -webkit-sticky;
+    top: 0;
+   }
+
+   .ribbons {
+    overflow: hidden;
+    background-color: #333;
+    position: sticky;
+    position: -webkit-sticky;
+    top: 38px;
+   }
+
+   /* Style the navigation bar links */
+   .title-bar a,
+   .ribbons a {
+    float: left;
+    display: block;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+   }
+   
+   .title-bar a {
+   padding: 10px 15px;
+   }
+   
+   .ribbons a {
+   padding: 10px 15px;
+   }
+
+   /* Right-aligned link */
+   .title-bar a.right,
+   .ribbons a.right {
+    float: right;
+   }
+
+   /* Change color on hover */
+   .title-bar a:hover,
+   .ribbons a:hover {
+    background-color: #e3e4e6;
+    color: black;
+   }
+
+   .window-body {
+    display: flex;
+    height: 72%;
+    overflow: hidden;
+   }
+
+   .column {
+    box-sizing: border-box;
+   }
+
+   .column:first-child {  /* SIdebar  */
+    flex: 0 0 30%;
+    min-width: 170px;
+    border-right: 1px solid #ccc;
+    overflow-y: auto;
+   }
+
+   .column:last-child {  /* Window Body */
+    flex: 0 0 70%;
+    overflow-y: auto;
+   }
+   
+   .window-icon {
+   width: 25px;
+   height: 25px;
+   border-radius: 3px;
+   float: left;
+   margin: 5px 15px;
+   background-image: url('https://me-niyas-ali.github.io/logo/file-explorer.png');
+   background-size: cover;
+   /* or contain, depending on your preference */
+  }
+    
+  .user-icon {
+   width: 25px;
+   height: 25px;
+   border-radius: 3px;
+   float: left;
+   margin: 5px 15px;
+   background-image: url('https://me-niyas-ali.github.io/logo/user.png');
+   background-size: cover;
+   /* or contain, depending on your preference */
+  }
+    
+  .chrome-icon {
+   width: 25px;
+   height: 25px;
+   border-radius: 3px;
+   float: left;
+   margin: 5px 15px;
+   background-image: url('https://me-niyas-ali.github.io/logo/chrome.png');
+   background-size: cover;
+   /* or contain, depending on your preference */
+  }
+    
+  .recycle-bin-icon {
+   width: 25px;
+   height: 25px;
+   border-radius: 3px;
+   float: left;
+   margin: 5px 15px;
+   background-image: url('https://me-niyas-ali.github.io/logo/recycle-bin.png');
+   background-size: cover;
+   /* or contain, depending on your preference */
+  }
+    
+  .window-title {
+   float: left;
+   margin: 10px -2px;
+   color:white;
+  }
+  
+  .active {
+   background: rgba(255, 255, 255, 0.15);
+   border-radius: 2px;
+   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+   backdrop-filter: blur(1.8px);
+   -webkit-backdrop-filter: blur(1.6px);
+   border-bottom: 3px inset rgba(92, 222, 255, 0.8) !important;
+  }
+
+  .min {
+   background: rgba(255, 255, 255, 0.4) !important;
+  }
+
+  .hide {
+   display: none;
+  }
+  
+  
+     /* Style the tab */
+   .tab {
+    overflow: hidden;
+    width: 100%;
+    background-color: white;
+   }
+
+   /* Style the buttons inside the tab */
+   .tab button {
+    background-color: inherit;
+    float: left;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 8px 10px;
+    transition: 0.1s;
+    font-size: 14px;
+   }
+
+   /* Change background color of buttons on hover */
+   .tab button:hover {
+    background-color: #ddd;
+   }
+
+   /* Create an active/current tablink class */
+   .tab button.active {
+    background-color: #E0E0E0;
+   }
+
+   /* Style the tab content */
+   .ribbon-content {
+    display: none;
+    padding: 1px px;
+    border: 1px solid #ccc;
+    background-color: #f0f2f0;
+    border-top: none;
+    font-size: 14px;
+   }
+
+   .ribbon-icons {
+    width: 100%;
+    overflow: auto;
+   }
+
+   .ribbon-icons a {
+    float: left;
+    margin: 1px;
+    width: 10%;
+    text-align: center;
+    padding: 5px 0;
+    transition: all 0.1s ease;
+    text-decoration: none;
+    color: black;
+    border: 1px solid rgba(255, 255, 255, 0);
+   }
+
+   .ribbon-icons img {
+    width: 50%;
+    min-width: 35px;
+    max-width: 45px;
+   }
+
+   .ribbon-icons p {
+    font-size: 12px;
+    white-space: wrap;
+    margin: 0;
+   }
+
+   .ribbon-icons a:hover {
+    background: rgba(77, 169, 255, 0.8);
+    border-radius: 4px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(1.8px);
+    -webkit-backdrop-filter: blur(1.6px);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+   }
+   
+    /* sidebar the tab content */
+   
+      .sidebar {
+    width: 100%;
+    padding: 0px;
+    color: white;
+    border-right: 1px solid #e8e8e8;
+    background-color: white;
+    overflow: auto;
+   }
+
+   .side-bar-accordation {
+    background-color: white;
+    color: black;
+    cursor: pointer;
+    padding: 10px 5px;
+    width: 100%;
+    border: none;
+    text-align: left;
+    outline: none;
+    font-size: 14px;
+    transition: 0.4s;
+   }
+
+   .side-bar-accordation img {
+    margin-right: 5px;
+    margin-left: 5px;
+    width:22px;
+   }
+
+   .active-tab,
+   .accordion:hover {
+    background-color: #ccc;
+   }
+
+ .side-bar-accordation:after {
+      content: '\003E';
+      color: #777;
+      font-weight: bold;
+      float: right;
+      margin-left: 5px;
+    }
+
+    .active-tab:after {
+      content: "\0076";
+    }
+
+   .navigation-panel {
+    padding: 0px;
+    color: black;
+    background-color: white;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.2s ease-out;
+    border-bottom: 1px solid grey;
+   }
+
+   .navigation-panel-list {
+    width: 100%;
+   }
+
+   .navigation-panel-list a {
+    background-color: #eee;
+    color: black;
+    display: block;
+    padding: 5px;
+    text-decoration: none;
+    border: 0px solid rgba(255, 255, 255, 1);
+   }
+
+   .navigation-panel-list a:hover {
+    background-color: rgba(77, 169, 255, 0.8);
+   }
+   
+   .address-bar-input {
+    width: 100%;
+    height: 25px;
+   }
+   
+   input{border:1px solid grey;}
+   
+.image-item {
+    margin:5px;
+    width: 20%;
+    padding:10px;
+    min-width:70px;
+    max-width:90px;
+    border: 1px solid rgba(255, 255, 255, 0);
+}
+.image-item:hover {
+    background: rgba(77, 169, 255, 0.8);
+    border-radius: 4px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(1.8px);
+    -webkit-backdrop-filter: blur(1.6px);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+   }
+
+    .image-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      align-items: center; /* Center items vertically */
+    }
+
+    .image-container img {
+      max-width: 100%;
+      height: auto;
+      margin-bottom: 10px;
+    }
+
+    .image-caption {
+      text-align: center;
+      font-size:13px;
+      margin-top:-15px;
+      white-space:nowrap;
+    }
+  </style>
+ <body>
+  <div class="desktop">
+   <div class="desktop-icons">
+    <a onclick="showDiv('myDiv3')">
+     <img alt="edge" src="https://me-niyas-ali.github.io/logo/user.png"> About User </a>
+    <a onclick="showDiv('myDiv4')">
+     <img alt="chrome" src="https://me-niyas-ali.github.io/logo/chrome.png"> Chrome </a>
+    <a>
+     <img alt="chrome" src="https://me-niyas-ali.github.io/logo/network.png"> Network </a>
+    <a>
+     <img alt="chrome" src="https://me-niyas-ali.github.io/logo/vlc.png"> VLC </a>
+    <a onclick="showDiv('myDiv2')">
+     <img alt="chrome" src="https://me-niyas-ali.github.io/logo/folder.png"> My Files </a>
+    <a onclick="showDiv('myDiv5')">
+     <img alt="chrome" src="https://me-niyas-ali.github.io/logo/recycle-bin.png"> Recycle Bin </a>
+    <a>
+     <img alt="edge" src="https://me-niyas-ali.github.io/logo/edge.png"> Edge </a>
+   </div>
+   <div class="bottom-bar">
+    <div class="bar-section" id="sec-1">
+     <img alt="Edge" src="https://me-niyas-ali.github.io/logo/start.png">
+    </div>
+    <div class="bar-section" id="sec-2">
+     <img alt="edge" src="https://me-niyas-ali.github.io/logo/search.png">
+     <p>Type here to search</p>
+    </div>
+    <div class="bar-section" id="sec-3">
+     <img alt="file-explorer" class="abc" id="image1" onclick="toggleDiv(&#39;myDiv1&#39;)" src="https://me-niyas-ali.github.io/logo/file-explorer.png">
+     <img alt="Calculator" class="abc" src="https://me-niyas-ali.github.io/logo/calculator.png">
+     <img alt="Adobe Pdf" class="abc" src="https://me-niyas-ali.github.io/logo/adobe-pdf.png">
+     <img alt="Chrome" class="abc" id="image4" onclick="toggleDiv(&#39;myDiv4&#39;)" src="https://me-niyas-ali.github.io/logo/chrome.png">
+     <img alt="My Files" class="hide" id="image2" onclick="toggleDiv(&#39;myDiv2&#39;)" src="https://me-niyas-ali.github.io/logo/folder.png">
+     <img alt="About" class="hide" id="image3" onclick="toggleDiv(&#39;myDiv3&#39;)" src="https://me-niyas-ali.github.io/logo/user.png">
+     <img alt="Recycle-bin" class="hide" id="image5" onclick="toggleDiv(&#39;myDiv5&#39;)" src="https://me-niyas-ali.github.io/logo/recycle-bin.png">
+    </div>
+    <div class="bar-section ht" id="sec-4">
+     <span id="day" class="tooltip">Time</span>
+     <div class="bar-section-text">
+      <p id="time">time</p>
+      <hr>
+      <p id="date">date</p>
+     </div>
+    </div>
+    <div class="bar-section" id="sec-5"></div>
+   </div>
+   <!-- Window Model -->
+     <div class="window" id="myDiv1">
+   <div class="title-bar" id="myDiv1header">
+    <div class="window-icon"></div>
+    <p class="window-title">File Explorer</p>
+    <a href="#" class="right" onclick="closeDiv('myDiv1')">
+     <svg width="13" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
+      <line y2="10.87323" x2="10.62307" y1="0.24842" x1="0.24825" stroke="#000" />
+      <line stroke="#000" y2="0.24842" x2="10.74806" y1="10.87323" x1="0.24824" />
+     </svg>
+    </a>
+    <a href="#" class="right" onclick="toggleFullscreen('myDiv1')">
+     <svg width="13" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
+      <path d="m0.75906,0.75818l-0.12324,9.62642l9.62484,0l0,-9.74983l-9.5016,0.12342z" stroke="#000" fill="none" />
+     </svg>
+    </a>
+    <a href="#" class="right" onclick="toggleDiv('myDiv1')">
+     <svg width="13" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
+      <line y2="5.25821" x2="10.75413" y1="5.25821" x1="0.25357" stroke="#000" />
+     </svg>
+    </a>
+   </div>
+   <div class="ribbons">
+    <div class="tab">
+     <button class="tablinks" onclick="openTab(event, 'w1-Home')" id="defaultOpen">Home</button>
+     <button class="tablinks" onclick="openTab(event, 'w1-Share')">Share</button>
+     <button class="tablinks" onclick="openTab(event, 'w1-View')">View</button>
+    </div>
+    <div id="w1-Home" class="ribbon-content">
+     <div class="ribbon-icons">
+      <a href="#">
+       <i class="fa fa-paperclip" style="font-size:30px"></i>
+       <br>
+       <p> Pin</p>
+      </a>
+      <a href="#">
+       <i class="fa fa-copy" style="font-size:30px"></i>
+       <br>
+       <p> Copy</p>
+      </a>
+      <a href="#">
+       <i class="fa fa-paste" style="font-size:30px"></i>
+       <br>
+       <p> Paste</p>
+      </a>
+      <a href="#">
+       <i class="fa fa-trash-o" style="font-size:30px"></i>
+       <br>
+       <p> Delete</p>
+      </a>
+      <a href="#">
+       <i class="fa fa-edit" style="font-size:30px"></i>
+       <br>
+       <p> Rename</p>
+      </a>
+      <a href="#">
+       <i class="fa fa-arrows" style="font-size:30px"></i>
+       <br>
+       <p> Move to</p>
+      </a>
+      <a href="#">
+       <i class="fa fa-copy" style="font-size:30px"></i>
+       <br>
+       <p> Copy to</p>
+      </a>
+      <a href="#">
+       <i class="fa fa-folder" style="font-size:30px"></i>
+       <br>
+       <p> New Folder</p>
+      </a>
+     </div>
+    </div>
+    <div id="w1-Share" class="ribbon-content">
+     <div class="ribbon-icons">
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Share</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Email</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Zip</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Print</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Burn to CD</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Fax</p>
+      </a>
+     </div>
+    </div>
+    <div id="w1-View" class="ribbon-content">
+     <div class="ribbon-icons">
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Tiles</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Details</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Small icons </p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Medium icons</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Large icons </p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> X-Large icons</p>
+      </a>
+     </div>
+    </div>
+   </div>
+   <div class="window-body">
+    <div class="column">
+     <div class="sidebar">
+      <!-- Add the accordion here -->
+      <button class="side-bar-accordation active-tab">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/user.png"> User </button>
+      <div class="navigation-panel">
+       <div class="navigation-panel-list">
+        <a href="#">Home</a>
+        <a href="#">Link 1</a>
+        <a href="#">Link 2</a>
+        <a href="#">Link 3</a>
+        <a href="#">Link 4</a>
+       </div>
+      </div>
+      <button class="side-bar-accordation">
+       <img alt="desktop" src="https://me-niyas-ali.github.io/logo/desktop.png"> Desktop </button>
+      <div class="navigation-panel">
+       <div class="navigation-panel-list">
+        <a href="#">Home</a>
+        <a href="#">Link 1</a>
+        <a href="#">Link 2</a>
+        <a href="#">Link 3</a>
+        <a href="#">Link 4</a>
+       </div>
+      </div>
+      <button class="side-bar-accordation">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/this-pc.png"> This PC </button>
+      <div class="navigation-panel">
+       <div class="navigation-panel-list">
+        <a href="#">Home</a>
+        <a href="#">Link 1</a>
+        <a href="#">Link 2</a>
+        <a href="#">Link 3</a>
+        <a href="#">Link 4</a>
+       </div>
+      </div>
+      <button class="side-bar-accordation">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/network.png"> Network </button>
+      <div class="navigation-panel">
+       <div class="navigation-panel-list">
+        <a href="#">Home</a>
+        <a href="#">Link 1</a>
+        <a href="#">Link 2</a>
+        <a href="#">Link 3</a>
+        <a href="#">Link 4</a>
+       </div>
+      </div>
+      <button class="side-bar-accordation">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/file-explorer.png"> Libraries </button>
+      <div class="navigation-panel">
+       <div class="navigation-panel-list">
+        <a href="#">Home</a>
+        <a href="#">Link 1</a>
+        <a href="#">Link 2</a>
+        <a href="#">Link 3</a>
+        <a href="#">Link 4</a>
+       </div>
+      </div>
+      <button class="side-bar-accordation">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/recycle-bin.png"> Recycle Bin </button>
+      <div class="navigation-panel">
+       <div class="navigation-panel-list">
+        <a href="#">Home</a>
+        <a href="#">Link 1</a>
+        <a href="#">Link 2</a>
+        <a href="#">Link 3</a>
+        <a href="#">Link 4</a>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="column">
+     <input type="text" placeholder="This PC &gt; My Files" class="address-bar-input input" />
+     <!-- Content for the second column -->
+     <div class="image-container">
+      <div class="image-item">
+       <img src="https://me-niyas-ali.github.io/logo/camera-roll.png" class="file-folder" alt="Image 1">
+       <div class="image-caption">Camera Roll</div>
+      </div>
+      <div class="image-item">
+       <img src="https://me-niyas-ali.github.io/logo/video.png" class="file-folder" alt="Image 2">
+       <div class="image-caption">Video</div>
+      </div>
+      <div class="image-item">
+       <img src="https://me-niyas-ali.github.io/logo/documents.png" class="file-folder" alt="Image 3">
+       <div class="image-caption">Documents</div>
+      </div>
+      <div class="image-item">
+       <img src="https://me-niyas-ali.github.io/logo/music.png" class="file-folder" alt="Image 4">
+       <div class="image-caption">Music</div>
+      </div>
+      <div class="image-item">
+       <img src="https://me-niyas-ali.github.io/logo/folder-empty.png" class="file-folder" alt="Image 5">
+       <div class="image-caption">New Folder</div>
+      </div>
+      <div class="image-item">
+       <img src="https://me-niyas-ali.github.io/logo/folder2.png" class="file-folder" alt="Image 6">
+       <div class="image-caption">Project</div>
+      </div>
+      <div class="image-item">
+       <img src="https://me-niyas-ali.github.io/logo/folder3.png" class="file-folder" alt="Image 7">
+       <div class="image-caption">My Images</div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+   <!--end of window -->
+    
+   <!-- Window Model -->
+          <div class="window" id="myDiv2">
+   <div class="title-bar" id="myDiv2header">
+    <div class="window-icon"></div>
+    <p class="window-title">My Files</p>
+    <a href="#" class="right" onclick="closeDiv('myDiv2')">
+     <svg width="13" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
+      <line y2="10.87323" x2="10.62307" y1="0.24842" x1="0.24825" stroke="#000" />
+      <line stroke="#000" y2="0.24842" x2="10.74806" y1="10.87323" x1="0.24824" />
+     </svg>
+    </a>
+    <a href="#" class="right" onclick="toggleFullscreen('myDiv2')">
+     <svg width="13" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
+      <path d="m0.75906,0.75818l-0.12324,9.62642l9.62484,0l0,-9.74983l-9.5016,0.12342z" stroke="#000" fill="none" />
+     </svg>
+    </a>
+    <a href="#" class="right" onclick="toggleDiv('myDiv2')">
+     <svg width="13" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
+      <line y2="5.25821" x2="10.75413" y1="5.25821" x1="0.25357" stroke="#000" />
+     </svg>
+    </a>
+   </div>
+   <div class="ribbons">
+    <div class="tab">
+     <button class="tablinks" onclick="openTab(event, 'w2-Home')" id="defaultOpen">Home</button>
+     <button class="tablinks" onclick="openTab(event, 'w2-Share')">Share</button>
+     <button class="tablinks" onclick="openTab(event, 'w2-View')">View</button>
+    </div>
+    <div id="w2-Home" class="ribbon-content">
+     <div class="ribbon-icons">
+      <a href="#">
+       <i class="fa fa-paperclip" style="font-size:30px"></i>
+       <br>
+       <p> Pin</p>
+      </a>
+      <a href="#">
+       <i class="fa fa-copy" style="font-size:30px"></i>
+       <br>
+       <p> Copy</p>
+      </a>
+      <a href="#">
+       <i class="fa fa-paste" style="font-size:30px"></i>
+       <br>
+       <p> Paste</p>
+      </a>
+      <a href="#">
+       <i class="fa fa-trash-o" style="font-size:30px"></i>
+       <br>
+       <p> Delete</p>
+      </a>
+      <a href="#">
+       <i class="fa fa-edit" style="font-size:30px"></i>
+       <br>
+       <p> Rename</p>
+      </a>
+      <a href="#">
+       <i class="fa fa-arrows" style="font-size:30px"></i>
+       <br>
+       <p> Move to</p>
+      </a>
+      <a href="#">
+       <i class="fa fa-copy" style="font-size:30px"></i>
+       <br>
+       <p> Copy to</p>
+      </a>
+      <a href="#">
+       <i class="fa fa-folder" style="font-size:30px"></i>
+       <br>
+       <p> New Folder</p>
+      </a>
+     </div>
+    </div>
+    <div id="w2-Share" class="ribbon-content">
+     <div class="ribbon-icons">
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Share</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Email</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Zip</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Print</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Burn to CD</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Fax</p>
+      </a>
+     </div>
+    </div>
+    <div id="w2-View" class="ribbon-content">
+     <div class="ribbon-icons">
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Tiles</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Details</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Small icons </p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Medium icons</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Large icons </p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> X-Large icons</p>
+      </a>
+     </div>
+    </div>
+   </div>
+   <div class="window-body">
+    <div class="column">
+     <div class="sidebar">
+      <!-- Add the accordion here -->
+      <button class="side-bar-accordation active-tab">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/user.png"> User </button>
+      <div class="navigation-panel">
+       <div class="navigation-panel-list">
+        <a href="#">Home</a>
+        <a href="#">Link 1</a>
+        <a href="#">Link 2</a>
+        <a href="#">Link 3</a>
+        <a href="#">Link 4</a>
+       </div>
+      </div>
+      <button class="side-bar-accordation">
+       <img alt="desktop" src="https://me-niyas-ali.github.io/logo/desktop.png"> Desktop </button>
+      <div class="navigation-panel">
+       <div class="navigation-panel-list">
+        <a href="#">Home</a>
+        <a href="#">Link 1</a>
+        <a href="#">Link 2</a>
+        <a href="#">Link 3</a>
+        <a href="#">Link 4</a>
+       </div>
+      </div>
+      <button class="side-bar-accordation">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/this-pc.png"> This PC </button>
+      <div class="navigation-panel">
+       <div class="navigation-panel-list">
+        <a href="#">Home</a>
+        <a href="#">Link 1</a>
+        <a href="#">Link 2</a>
+        <a href="#">Link 3</a>
+        <a href="#">Link 4</a>
+       </div>
+      </div>
+      <button class="side-bar-accordation">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/network.png"> Network </button>
+      <div class="navigation-panel">
+       <div class="navigation-panel-list">
+        <a href="#">Home</a>
+        <a href="#">Link 1</a>
+        <a href="#">Link 2</a>
+        <a href="#">Link 3</a>
+        <a href="#">Link 4</a>
+       </div>
+      </div>
+      <button class="side-bar-accordation">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/file-explorer.png"> Libraries </button>
+      <div class="navigation-panel">
+       <div class="navigation-panel-list">
+        <a href="#">Home</a>
+        <a href="#">Link 1</a>
+        <a href="#">Link 2</a>
+        <a href="#">Link 3</a>
+        <a href="#">Link 4</a>
+       </div>
+      </div>
+      <button class="side-bar-accordation">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/recycle-bin.png"> Recycle Bin </button>
+      <div class="navigation-panel">
+       <div class="navigation-panel-list">
+        <a href="#">Home</a>
+        <a href="#">Link 1</a>
+        <a href="#">Link 2</a>
+        <a href="#">Link 3</a>
+        <a href="#">Link 4</a>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="column">
+     <input type="text" placeholder="This PC &gt; My Files" class="address-bar-input input" />
+     <!-- Content for the second column -->
+     <div class="image-container">
+      <div class="image-item">
+       <img src="https://me-niyas-ali.github.io/logo/camera-roll.png" class="file-folder" alt="Image 1">
+       <div class="image-caption">Camera Roll</div>
+      </div>
+      <div class="image-item">
+       <img src="https://me-niyas-ali.github.io/logo/video.png" class="file-folder" alt="Image 2">
+       <div class="image-caption">Video</div>
+      </div>
+      <div class="image-item">
+       <img src="https://me-niyas-ali.github.io/logo/documents.png" class="file-folder" alt="Image 3">
+       <div class="image-caption">Documents</div>
+      </div>
+      <div class="image-item">
+       <img src="https://me-niyas-ali.github.io/logo/music.png" class="file-folder" alt="Image 4">
+       <div class="image-caption">Music</div>
+      </div>
+      <div class="image-item">
+       <img src="https://me-niyas-ali.github.io/logo/folder-empty.png" class="file-folder" alt="Image 5">
+       <div class="image-caption">New Folder</div>
+      </div>
+      <div class="image-item">
+       <img src="https://me-niyas-ali.github.io/logo/folder2.png" class="file-folder" alt="Image 6">
+       <div class="image-caption">Project</div>
+      </div>
+      <div class="image-item">
+       <img src="https://me-niyas-ali.github.io/logo/folder3.png" class="file-folder" alt="Image 7">
+       <div class="image-caption">My Images</div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+   <!--end of window -->
+    
+    <!-- Window Model -->
+     <div class="window" id="myDiv3">
+   <div class="title-bar" id="myDiv3header">
+    <div class="user-icon"></div>
+    <p class="window-title">About</p>
+    <a href="#" class="right" onclick="closeDiv('myDiv3')">
+     <svg width="13" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
+      <line y2="10.87323" x2="10.62307" y1="0.24842" x1="0.24825" stroke="#000" />
+      <line stroke="#000" y2="0.24842" x2="10.74806" y1="10.87323" x1="0.24824" />
+     </svg>
+    </a>
+    <a href="#" class="right" onclick="toggleFullscreen('myDiv3')">
+     <svg width="13" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
+      <path d="m0.75906,0.75818l-0.12324,9.62642l9.62484,0l0,-9.74983l-9.5016,0.12342z" stroke="#000" fill="none" />
+     </svg>
+    </a>
+    <a href="#" class="right" onclick="toggleDiv('myDiv3')">
+     <svg width="13" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
+      <line y2="5.25821" x2="10.75413" y1="5.25821" x1="0.25357" stroke="#000" />
+     </svg>
+    </a>
+   </div>
+   <div class="ribbons">
+    <div class="tab">
+     <button class="tablinks" onclick="openTab(event, 'w3-Home')" id="defaultOpen">Home</button>
+     <button class="tablinks" onclick="openTab(event, 'w3-Share')">Share</button>
+     <button class="tablinks" onclick="openTab(event, 'w3-View')">View</button>
+    </div>
+    <div id="w3-Home" class="ribbon-content">
+     <div class="ribbon-icons">
+      <a href="#">
+       <i class="fa fa-paperclip" style="font-size:30px"></i>
+       <br>
+       <p> Pin</p>
+      </a>
+      <a href="#">
+       <i class="fa fa-copy" style="font-size:30px"></i>
+       <br>
+       <p> Copy</p>
+      </a>
+      <a href="#">
+       <i class="fa fa-paste" style="font-size:30px"></i>
+       <br>
+       <p> Paste</p>
+      </a>
+      <a href="#">
+       <i class="fa fa-trash-o" style="font-size:30px"></i>
+       <br>
+       <p> Delete</p>
+      </a>
+      <a href="#">
+       <i class="fa fa-edit" style="font-size:30px"></i>
+       <br>
+       <p> Rename</p>
+      </a>
+      <a href="#">
+       <i class="fa fa-arrows" style="font-size:30px"></i>
+       <br>
+       <p> Move to</p>
+      </a>
+      <a href="#">
+       <i class="fa fa-copy" style="font-size:30px"></i>
+       <br>
+       <p> Copy to</p>
+      </a>
+      <a href="#">
+       <i class="fa fa-folder" style="font-size:30px"></i>
+       <br>
+       <p> New Folder</p>
+      </a>
+     </div>
+    </div>
+    <div id="w3-Share" class="ribbon-content">
+     <div class="ribbon-icons">
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Share</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Email</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Zip</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Print</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Burn to CD</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Fax</p>
+      </a>
+     </div>
+    </div>
+    <div id="w3-View" class="ribbon-content">
+     <div class="ribbon-icons">
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Tiles</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Details</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Small icons </p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Medium icons</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Large icons </p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> X-Large icons</p>
+      </a>
+     </div>
+    </div>
+   </div>
+   <div class="window-body">
+    <div class="column">
+     <div class="sidebar">
+      <!-- Add the accordion here -->
+      <button class="side-bar-accordation active-tab">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/user.png"> User </button>
+      <div class="navigation-panel">
+       <div class="navigation-panel-list">
+        <a href="#">Home</a>
+        <a href="#">Link 1</a>
+        <a href="#">Link 2</a>
+        <a href="#">Link 3</a>
+        <a href="#">Link 4</a>
+       </div>
+      </div>
+      <button class="side-bar-accordation">
+       <img alt="desktop" src="https://me-niyas-ali.github.io/logo/desktop.png"> Desktop </button>
+      <div class="navigation-panel">
+       <div class="navigation-panel-list">
+        <a href="#">Home</a>
+        <a href="#">Link 1</a>
+        <a href="#">Link 2</a>
+        <a href="#">Link 3</a>
+        <a href="#">Link 4</a>
+       </div>
+      </div>
+      <button class="side-bar-accordation">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/this-pc.png"> This PC </button>
+      <div class="navigation-panel">
+       <div class="navigation-panel-list">
+        <a href="#">Home</a>
+        <a href="#">Link 1</a>
+        <a href="#">Link 2</a>
+        <a href="#">Link 3</a>
+        <a href="#">Link 4</a>
+       </div>
+      </div>
+      <button class="side-bar-accordation">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/network.png"> Network </button>
+      <div class="navigation-panel">
+       <div class="navigation-panel-list">
+        <a href="#">Home</a>
+        <a href="#">Link 1</a>
+        <a href="#">Link 2</a>
+        <a href="#">Link 3</a>
+        <a href="#">Link 4</a>
+       </div>
+      </div>
+      <button class="side-bar-accordation">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/file-explorer.png"> Libraries </button>
+      <div class="navigation-panel">
+       <div class="navigation-panel-list">
+        <a href="#">Home</a>
+        <a href="#">Link 1</a>
+        <a href="#">Link 2</a>
+        <a href="#">Link 3</a>
+        <a href="#">Link 4</a>
+       </div>
+      </div>
+      <button class="side-bar-accordation">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/recycle-bin.png"> Recycle Bin </button>
+      <div class="navigation-panel">
+       <div class="navigation-panel-list">
+        <a href="#">Home</a>
+        <a href="#">Link 1</a>
+        <a href="#">Link 2</a>
+        <a href="#">Link 3</a>
+        <a href="#">Link 4</a>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="column">
+     <input type="text" placeholder="This PC &gt; My Files" class="address-bar-input input" />
+     <!-- Content for the second column -->
+     <div class="image-container">
+       <p> Niyas Ali </p>
+     </div>
+    </div>
+   </div>
+  </div>
+   <!--end of window -->
+    
+    
+    
+    <!-- Window Model -->
+     <div class="window" id="myDiv4">
+   <div class="title-bar" id="myDiv4header">
+    <div class="chrome-icon"></div>
+    <p class="window-title">Google Chrome</p>
+    <a href="#" class="right" onclick="closeDiv('myDiv4')">
+     <svg width="13" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
+      <line y2="10.87323" x2="10.62307" y1="0.24842" x1="0.24825" stroke="#000" />
+      <line stroke="#000" y2="0.24842" x2="10.74806" y1="10.87323" x1="0.24824" />
+     </svg>
+    </a>
+    <a href="#" class="right" onclick="toggleFullscreen('myDiv4')">
+     <svg width="13" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
+      <path d="m0.75906,0.75818l-0.12324,9.62642l9.62484,0l0,-9.74983l-9.5016,0.12342z" stroke="#000" fill="none" />
+     </svg>
+    </a>
+    <a href="#" class="right" onclick="toggleDiv('myDiv4')">
+     <svg width="13" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
+      <line y2="5.25821" x2="10.75413" y1="5.25821" x1="0.25357" stroke="#000" />
+     </svg>
+    </a>
+   </div>
+    <div class="column">
+     <!-- Content for the second column -->
+     <div class="image-container">
+       <p> Chrome </p>
+     </div>
+    </div>
+   </div>
+   <!--end of window -->
+    
+    
+       <!-- Window Model -->
+          <div class="window" id="myDiv5">
+   <div class="title-bar" id="myDiv5header">
+    <div class="recycle-bin-icon"></div>
+    <p class="window-title">Recycle Bin</p>
+    <a href="#" class="right" onclick="closeDiv('myDiv5')">
+     <svg width="13" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
+      <line y2="10.87323" x2="10.62307" y1="0.24842" x1="0.24825" stroke="#000" />
+      <line stroke="#000" y2="0.24842" x2="10.74806" y1="10.87323" x1="0.24824" />
+     </svg>
+    </a>
+    <a href="#" class="right" onclick="toggleFullscreen('myDiv5')">
+     <svg width="13" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
+      <path d="m0.75906,0.75818l-0.12324,9.62642l9.62484,0l0,-9.74983l-9.5016,0.12342z" stroke="#000" fill="none" />
+     </svg>
+    </a>
+    <a href="#" class="right" onclick="toggleDiv('myDiv5')">
+     <svg width="13" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
+      <line y2="5.25821" x2="10.75413" y1="5.25821" x1="0.25357" stroke="#000" />
+     </svg>
+    </a>
+   </div>
+   <div class="ribbons">
+    <div class="tab">
+     <button class="tablinks" onclick="openTab(event, 'w5-Home')" id="defaultOpen">Home</button>
+     <button class="tablinks" onclick="openTab(event, 'w5-Share')">Share</button>
+     <button class="tablinks" onclick="openTab(event, 'w5-View')">View</button>
+    </div>
+    <div id="w5-Home" class="ribbon-content">
+     <div class="ribbon-icons">
+      <a href="#">
+       <i class="fa fa-paperclip" style="font-size:30px"></i>
+       <br>
+       <p> Pin</p>
+      </a>
+      <a href="#">
+       <i class="fa fa-copy" style="font-size:30px"></i>
+       <br>
+       <p> Copy</p>
+      </a>
+      <a href="#">
+       <i class="fa fa-paste" style="font-size:30px"></i>
+       <br>
+       <p> Paste</p>
+      </a>
+      <a href="#">
+       <i class="fa fa-trash-o" style="font-size:30px"></i>
+       <br>
+       <p> Delete</p>
+      </a>
+      <a href="#">
+       <i class="fa fa-edit" style="font-size:30px"></i>
+       <br>
+       <p> Rename</p>
+      </a>
+      <a href="#">
+       <i class="fa fa-arrows" style="font-size:30px"></i>
+       <br>
+       <p> Move to</p>
+      </a>
+      <a href="#">
+       <i class="fa fa-copy" style="font-size:30px"></i>
+       <br>
+       <p> Copy to</p>
+      </a>
+      <a href="#">
+       <i class="fa fa-folder" style="font-size:30px"></i>
+       <br>
+       <p> New Folder</p>
+      </a>
+     </div>
+    </div>
+    <div id="w5-Share" class="ribbon-content">
+     <div class="ribbon-icons">
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Share</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Email</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Zip</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Print</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Burn to CD</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Fax</p>
+      </a>
+     </div>
+    </div>
+    <div id="w5-View" class="ribbon-content">
+     <div class="ribbon-icons">
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Tiles</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Details</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Small icons </p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Medium icons</p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> Large icons </p>
+      </a>
+      <a href="#">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/folder.png">
+       <br>
+       <p> X-Large icons</p>
+      </a>
+     </div>
+    </div>
+   </div>
+   <div class="window-body">
+    <div class="column">
+     <div class="sidebar">
+      <!-- Add the accordion here -->
+      <button class="side-bar-accordation active-tab">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/user.png"> User </button>
+      <div class="navigation-panel">
+       <div class="navigation-panel-list">
+        <a href="#">Home</a>
+        <a href="#">Link 1</a>
+        <a href="#">Link 2</a>
+        <a href="#">Link 3</a>
+        <a href="#">Link 4</a>
+       </div>
+      </div>
+      <button class="side-bar-accordation">
+       <img alt="desktop" src="https://me-niyas-ali.github.io/logo/desktop.png"> Desktop </button>
+      <div class="navigation-panel">
+       <div class="navigation-panel-list">
+        <a href="#">Home</a>
+        <a href="#">Link 1</a>
+        <a href="#">Link 2</a>
+        <a href="#">Link 3</a>
+        <a href="#">Link 4</a>
+       </div>
+      </div>
+      <button class="side-bar-accordation">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/this-pc.png"> This PC </button>
+      <div class="navigation-panel">
+       <div class="navigation-panel-list">
+        <a href="#">Home</a>
+        <a href="#">Link 1</a>
+        <a href="#">Link 2</a>
+        <a href="#">Link 3</a>
+        <a href="#">Link 4</a>
+       </div>
+      </div>
+      <button class="side-bar-accordation">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/network.png"> Network </button>
+      <div class="navigation-panel">
+       <div class="navigation-panel-list">
+        <a href="#">Home</a>
+        <a href="#">Link 1</a>
+        <a href="#">Link 2</a>
+        <a href="#">Link 3</a>
+        <a href="#">Link 4</a>
+       </div>
+      </div>
+      <button class="side-bar-accordation">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/file-explorer.png"> Libraries </button>
+      <div class="navigation-panel">
+       <div class="navigation-panel-list">
+        <a href="#">Home</a>
+        <a href="#">Link 1</a>
+        <a href="#">Link 2</a>
+        <a href="#">Link 3</a>
+        <a href="#">Link 4</a>
+       </div>
+      </div>
+      <button class="side-bar-accordation">
+       <img alt="edge" src="https://me-niyas-ali.github.io/logo/recycle-bin.png"> Recycle Bin </button>
+      <div class="navigation-panel">
+       <div class="navigation-panel-list">
+        <a href="#">Home</a>
+        <a href="#">Link 1</a>
+        <a href="#">Link 2</a>
+        <a href="#">Link 3</a>
+        <a href="#">Link 4</a>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="column">
+     <input type="text" placeholder="This PC &gt; My Files" class="address-bar-input input" />
+     <!-- Content for the second column -->
+     <div class="image-container">
+      <div class="image-item">
+       <img src="https://me-niyas-ali.github.io/logo/system-file1.png" class="file-folder" alt="Image 1">
+       <div class="image-caption">Camera Roll</div>
+      </div>
+      <div class="image-item">
+       <img src="https://me-niyas-ali.github.io/logo/image-file.png" class="file-folder" alt="Image 2">
+       <div class="image-caption">Video</div>
+      </div>
+      <div class="image-item">
+       <img src="https://me-niyas-ali.github.io/logo/zip-file.png" class="file-folder" alt="Image 3">
+       <div class="image-caption">Documents</div>
+      </div>
+      <div class="image-item">
+       <img src="https://me-niyas-ali.github.io/logo/setup-file2.png" class="file-folder" alt="Image 4">
+       <div class="image-caption">Music</div>
+      </div>
+      <div class="image-item">
+       <img src="https://me-niyas-ali.github.io/logo/zip-file.png" class="file-folder" alt="Image 6">
+       <div class="image-caption">Project</div>
+      </div>
+      <div class="image-item">
+       <img src="https://me-niyas-ali.github.io/logo/excel-file.png" class="file-folder" alt="Image 5">
+       <div class="image-caption">New Folder</div>
+      </div>
+      <div class="image-item">
+       <img src="https://me-niyas-ali.github.io/logo/word-file.png" class="file-folder" alt="Image 6">
+       <div class="image-caption">Project</div>
+      </div>
+       <div class="image-item">
+       <img src="https://me-niyas-ali.github.io/logo/pdf-file.png" class="file-folder" alt="Image 6">
+       <div class="image-caption">Project</div>
+      </div>
+       <div class="image-item">
+       <img src="https://me-niyas-ali.github.io/logo/pdf-file.png" class="file-folder" alt="Image 6">
+       <div class="image-caption">Project</div>
+      </div>
+      <div class="image-item">
+       <img src="https://me-niyas-ali.github.io/logo/video-file.png" class="file-folder" alt="Image 7">
+       <div class="image-caption">My Images</div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+   <!--end of window -->
+    
+    
+    
+   </div>
+  
+  <script>
+   function updateTime() {
+    const now = new Date();
+    const hours = now.getHours();
+    const minutes = now.getMinutes();
+    const seconds = now.getSeconds();
+    const ampm = hours >= 12 ? 'PM' : 'AM';
+    const timeString = `${hours % 12 || 12}:${minutes < 10 ? '0' : ''}${minutes}:${seconds < 10 ? '0' : ''}${seconds} ${ampm}`;
+    document.getElementById('time').textContent = timeString;
+    const dateString = `${now.getDate()}-${now.toLocaleString('default', { month: 'short' })}-${now.getFullYear().toString().slice(-2)}`;
+    document.getElementById('date').textContent = dateString;
+    const dayString = now.toLocaleString('default', {
+     weekday: 'long'
+    });
+    document.getElementById('day').textContent = dayString;
+   }
+   // Update time every second
+   setInterval(updateTime, 1000);
+   // Initial call to set the time when the page loads
+   updateTime();
+  </script>
+  
+  <script>
+  // Function to bring an element to the front by updating its z-index
+  function bringToFront(elementId) {
+    var clickedElement = document.getElementById(elementId);
+    var maxZIndex = Array.from(document.getElementsByClassName('window'))
+      .reduce((maxZ, element) => Math.max(maxZ, parseInt(window.getComputedStyle(element).zIndex) || 0), 0);
+    clickedElement.style.zIndex = maxZIndex + 1;
+  }
+
+  // Add event listeners for image1 and image2
+  document.getElementById('image1').addEventListener('click', function() {
+    bringToFront('myDiv1');
+  });
+
+  document.getElementById('image2').addEventListener('click', function() {
+    bringToFront('myDiv2');
+  });
+    
+  document.getElementById('image3').addEventListener('click', function() {
+    bringToFront('myDiv3');
+  });
+    
+  document.getElementById('image4').addEventListener('click', function() {
+    bringToFront('myDiv4');
+  });
+    
+  document.getElementById('image5').addEventListener('click', function() {
+    bringToFront('myDiv5');
+  });
+    
+  document.getElementById('image6').addEventListener('click', function() {
+    bringToFront('myDiv6');
+  });
+
+  // Add event listeners for myDiv1 and myDiv2
+  document.getElementById('myDiv1').addEventListener('click', function() {
+    bringToFront('myDiv1');
+  });
+
+  document.getElementById('myDiv2').addEventListener('click', function() {
+    bringToFront('myDiv2');
+  });
+  
+  document.getElementById('myDiv3').addEventListener('click', function() {
+    bringToFront('myDiv3');
+  });
+  
+  document.getElementById('myDiv4').addEventListener('click', function() {
+    bringToFront('myDiv4');
+  });
+  
+  document.getElementById('myDiv5').addEventListener('click', function() {
+    bringToFront('myDiv5');
+  });
+    
+  document.getElementById('myDiv6').addEventListener('click', function() {
+    bringToFront('myDiv6');
+  })4
+    
+</script>
+   
+   <script>
+   //Make the DIV element draggagle:
+   dragElement(document.getElementById("myDiv1"));
+   dragElement(document.getElementById("myDiv2"));
+   dragElement(document.getElementById("myDiv3"));
+   dragElement(document.getElementById("myDiv4"));
+   dragElement(document.getElementById("myDiv5"));
+   dragElement(document.getElementById("myDiv6"));
+
+   function dragElement(elmnt) {
+    var pos1 = 0,
+     pos2 = 0,
+     pos3 = 0,
+     pos4 = 0;
+    if (document.getElementById(elmnt.id + "header")) {
+     /* if present, the header is where you move the DIV from:*/
+     document.getElementById(elmnt.id + "header").onmousedown = dragMouseDown;
+    } else {
+     /* otherwise, move the DIV from anywhere inside the DIV:*/
+     elmnt.onmousedown = dragMouseDown;
+    }
+
+    function dragMouseDown(e) {
+     e = e || window.event;
+     e.preventDefault();
+     // get the mouse cursor position at startup:
+     pos3 = e.clientX;
+     pos4 = e.clientY;
+     document.onmouseup = closeDragElement;
+     // call a function whenever the cursor moves:
+     document.onmousemove = elementDrag;
+    }
+
+    function elementDrag(e) {
+     e = e || window.event;
+     e.preventDefault();
+     // calculate the new cursor position:
+     pos1 = pos3 - e.clientX;
+     pos2 = pos4 - e.clientY;
+     pos3 = e.clientX;
+     pos4 = e.clientY;
+     // set the element's new position:
+     elmnt.style.top = (elmnt.offsetTop - pos2) + "px";
+     elmnt.style.left = (elmnt.offsetLeft - pos1) + "px";
+    }
+
+    function closeDragElement() {
+     /* stop moving when mouse button is released:*/
+     document.onmouseup = null;
+     document.onmousemove = null;
+    }
+   }
+  </script>
+  <script>
+   function toggleDiv(divId) {
+    var div = document.getElementById(divId);
+    var button = document.getElementById('button' + divId.substr(-1));
+    var image = document.getElementById('image' + divId.substr(-1)); // Assuming your image has an ID like 'image1', 'image2', etc.
+    if (div.style.display === 'none' || div.style.display === '') {
+     div.style.display = 'block';
+     setTimeout(function() {
+      div.style.opacity = '1';
+      image.classList.add('active');
+      image.classList.remove('hide');
+      image.classList.remove('min'); // Add the 'active' class to the image
+     }, 5); // Delaying the opacity change to allow the display property transition to finish
+    } else {
+     div.style.opacity = '0';
+     setTimeout(function() {
+      div.style.display = 'none';
+      image.classList.add('min');
+     }, 50); // Delaying the display change to allow the opacity transition to finish
+    }
+   }
+   
+   function showDiv(divId) {
+    var div = document.getElementById(divId);
+    var image = document.getElementById('image' + divId.substr(-1)); // Assuming your image has an ID like 'image1', 'image2', etc.
+
+    div.style.display = 'block';
+    setTimeout(function() {
+        div.style.opacity = '1';
+        image.classList.add('active');
+        image.classList.remove('hide');
+        image.classList.remove('min');
+    }, 5);
+}
+
+   function closeDiv(divId) {
+    var div = document.getElementById(divId);
+    var button = document.getElementById('button' + divId.substr(-1));
+    var image = document.getElementById('image' + divId.substr(-1));
+    // Reset width and height
+    div.style.width = '50%';
+    div.style.height = '500px';
+    div.style.top = '10%';
+    div.style.left = '20%';
+    // Hide the div
+    div.style.opacity = '0';
+    div.style.display = 'none';
+    image.classList.remove('active');
+    image.classList.remove('min');
+    // Check if the image should be excluded
+    var shouldExclude = image.classList.contains('abc');
+    // Remove the 'active' class from the image if not excluded
+    if (!shouldExclude) {
+     image.classList.add('hide');
+    }
+   }
+
+   function toggleFullscreen(divId) {
+    var div = document.getElementById(divId);
+    if (div.style.width === '100vw' && div.style.height === '94.4vh') {
+     div.style.width = '50%';
+     div.style.height = '500px';
+     div.style.top = '10%';
+     div.style.left = '20%';
+     div.style.zIndex = '0';
+    } else {
+     div.style.width = '100vw';
+     div.style.height = '94.4vh';
+     div.style.position = 'absolute';
+     div.style.top = '0px';
+     div.style.left = '0px';
+     div.style.zIndex = '1';
+    }
+   }
+  </script>
+  
+<script>
+   function openTab(evt, tabName) {
+    var i, tabcontent, tablinks;
+    tabcontent = document.getElementsByClassName("ribbon-content");
+    for (i = 0; i < tabcontent.length; i++) {
+     tabcontent[i].style.display = "none";
+    }
+    tablinks = document.getElementsByClassName("tablinks");
+    for (i = 0; i < tablinks.length; i++) {
+     tablinks[i].className = tablinks[i].className.replace(" active", "");
+    }
+    document.getElementById(tabName).style.display = "block";
+    evt.currentTarget.className += " active";
+   }
+   // Get the element with id="defaultOpen" and click on it
+   document.getElementById("defaultOpen").click();
+</script>
+  <script>
+   var acc = document.getElementsByClassName("side-bar-accordation");
+   var i;
+   for (i = 0; i < acc.length; i++) {
+    acc[i].addEventListener("click", function() {
+     this.classList.toggle("active-tab");
+     var panel = this.nextElementSibling;
+     if (panel.style.maxHeight) {
+      panel.style.maxHeight = null;
+     } else {
+      panel.style.maxHeight = panel.scrollHeight + "px";
+     }
+    });
+   }
+   // Activate the first tab by default
+   document.querySelector('.side-bar-accordation.active-tab + .navigation-panel').style.maxHeight = document.querySelector('.side-bar-accordation.active-tab + .navigation-panel').scrollHeight + "px";
+  </script>
+ </body>
+</html> 
